@@ -79,9 +79,30 @@ select count (distinct species_id) as unique_species_count from sightings;
 select * from sightings where location ilike '%Pass%'
 
 
+--Task 04 : List each ranger's name and their total number of sightings.
+select r.name,count (s.sighting_id) as total_sightings
+  from rangers r
+join sightings s on r.ranger_id = s.ranger_id
+group by r.name
+order by name ASC;
 
 
+--Task 05 : List species that have never been sighted.
+-- select * from species
+select sp.common_name
+from species sp
+left join sightings s on sp.species_id = s.species_id
+where s.species_id is null;
 
+
+--Task 06 : Show the most recent 2 sightings.
+select sp.common_name, s.sighting_time, r.name
+from
+    sightings s
+    join species sp on s.species_id = sp.species_id
+    join rangers r on s.ranger_id = r.ranger_id
+order by sighting_time desc
+limit 2;
 
 
 
