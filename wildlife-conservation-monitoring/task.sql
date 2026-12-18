@@ -55,3 +55,36 @@ insert into sightings (species_id, ranger_id, location, sighting_time, notes) va
     (1, 2, 'Snowfall Pass', '2024-05-18 18:30:00', NULL);
 
 select * from sightings;
+
+
+
+-- Task 01 : Register a new ranger with provided data with name = 'Derek Fox' and region = 'Coastal Plains'
+insert into rangers (name,region) values
+('Derek Fox','Coastal Plains');
+select * from rangers;
+-- delete from rangers
+-- where ranger_id = 10
+
+-- select * from species;
+-- select * from sightings;
+-- delete from sightings
+-- where sighting_id in (5,6,7,8);
+
+
+-- Task 02 : Count unique species ever sighted.
+select count (distinct species_id) as unique_species_count from sightings;
+
+
+--Task 03 : Find all sightings where the location includes "Pass".
+select * from sightings where location ilike '%Pass%'
+
+
+
+
+
+
+
+
+
+
+
